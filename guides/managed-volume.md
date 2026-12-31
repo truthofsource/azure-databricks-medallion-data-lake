@@ -22,7 +22,22 @@ python demo/render_sandbox.py demo_workspace adb-1234.5.azuredatabricks.net 1 $b
 
 ## Read the result
 
-Expect three Bronze revisions, two Silver documents and two Gold categories. Policy has two source rows. Training has one. The notebook rechecks the same writes in the same run and expects all three Delta versions to remain zero. This tests matching replay within one task. A fresh run, interruption recovery and reader permissions need separate checks.
+Wait for the Databricks task to succeed. Check the run identity and catalog before querying. The [external-storage SQL](../checks.sql) targets `portfolio.docs`. Here the renderer writes to the `default` schema of your selected catalog. Replace `demo_workspace` with that catalog in this read-only query.
+
+```sql
+SELECT 'bronze' AS layer, COUNT(*) AS rows_seen FROM demo_workspace.default.bronze
+UNION ALL SELECT 'silver', COUNT(*) FROM demo_workspace.default.silver
+UNION ALL SELECT 'gold', COUNT(*) FROM demo_workspace.default.gold;
+
+SELECT category, documents, source_rows
+FROM demo_workspace.default.gold
+WHERE batch_id = 'batch-001'
+ORDER BY category;
+```
+
+A SQL warehouse can incur separate charges. Stop any dedicated warehouse after verification.
+
+Expect three Bronze revisions, two Silver documents and two Gold categories. Policy has two source rows. Training has one. The notebook rechecks the same writes in the same run and expects all three Delta versions to remain zero. This tests matching replay within one task. Reusing the same request token can return the existing run. A deliberate second run against the same tables, a hosted restart after interruption and reader isolation require separate checks.
 
 ## Close the sandbox
 

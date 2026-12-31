@@ -2,9 +2,9 @@
 
 [Project overview](../README.md) | [Notebook](../demo/medallion.py) | [SQL checks](../checks.sql)
 
-Azure Data Factory / Manual batch orchestration. Control records in Azure SQL. Configure Azure Monitor diagnostics separately.
+**Full integration path.** This guide uses external lake storage and a private Databricks linked service. For the shorter path that ran in Azure, use the [managed-volume walkthrough](managed-volume.md).
 
-Use the [implementation and setup guide](setup.md) for the Functions code, SQL permissions and Data Factory definitions. The hosted path needs a dedicated sandbox. The separate Data Factory count exercise ran in Azure. The [hosted notebook](managed-volume.md) passed using a staged manifest. The full intake path remains unverified. Use the [four fictional PDFs](../demo/Fictional%20PDFs).
+Start with the [worker and SQL setup](setup.md). Use the [four fictional PDFs](../demo/Fictional%20PDFs) in an isolated sandbox. Configure diagnostic collection separately.
 
 ## Input contract
 
@@ -38,7 +38,7 @@ Upload only the four supplied PDFs to the app folder under /batch-001. Use manua
 
 ### Create a batch ledger
 
-In Azure SQL, track batch ID, source file ID, revision, content digest, object version, scan result, approval, extraction state and final disposition. Use a unique claim for source ID plus revision within the batch. This one-batch build does not persist a change cursor.
+Apply the [ledger schema](../sql/ledger.sql) once in a dedicated database. It tracks four fixed aliases and pins a unique source ID, revision and checksum to each. One batch row tracks OCR and publication. The worker fixes the batch name to `batch-001`. Multiple batches require a different key design and a durable change cursor.
 
 ### Build the Python worker
 
@@ -46,7 +46,7 @@ The [Python worker](../functions/pipeline.py) lists every page in /batch-001 and
 
 ### Verify and store
 
-Compare the Dropbox content hash using its documented block algorithm. Independently calculate SHA-256 over the complete bytes. Write each revision once to a unique quarantine key. Save the returned storage version. A matching filename is insufficient.
+Verify the Dropbox content hash and calculate SHA-256 over the file bytes. Create each quarantine object once. Save its ETag for conditional reads and matching scan results. An ETag identifies a particular state of the object. It is distinct from a Blob version ID.
 
 ### Connect the scanner
 
@@ -54,7 +54,7 @@ Enable Defender for Storage on-upload scanning for intake and subscribe to scan 
 
 ### Apply a separate review decision
 
-Only a reviewer may approve a revision. Check the object version and digest first. Approve A, B and C. Hold D for its unknown category. Record who decided, when and why. Missing or conflicting verdicts block export. The worker cannot approve its own uploads.
+Review the file hash, ETag and verdict using [the reviewer procedure](setup.md#6-run-a-supervised-batch). Approve the two policy copies and training guide. Hold the unclassified draft. The worker requires all four verdicts to be clean and all four decisions to match before extraction.
 
 > Checkpoint. Reconcile four ledger entries against four quarantine objects. Repeat discovery and verify that no extra object was written. A successful upload does not establish that a scan passed.
 
@@ -70,7 +70,7 @@ Create a Document Intelligence resource. Authorize the worker identity for the a
 
 ### Control retries
 
-Save the intent before submitting a paid operation. On a timeout check the saved operation or reconcile manually before resubmitting. Record one OCR page for B only after verifying its result. Do not publish an incomplete batch.
+The worker reserves the OCR operation before submitting the scanned guide. It checks for one page and the expected text marker. SQL stores the receipt and state. Record page usage separately. Investigate an unresolved reservation before another submission.
 
 ### Build the export
 
@@ -78,7 +78,7 @@ Use the six keys in approved.jsonl. Privately map verified Dropbox IDs to A, B a
 
 ### Commit the batch
 
-Write three UTF-8 JSON lines, at most 8 KiB total, once at the path below. Replace the storage placeholder. Record SHA-256 of the exact export bytes and row count in the ledger before marking ready. Only the exporter can write there.
+Write three UTF-8 JSON lines, at most 8 KiB total, once at the path below. Replace the storage placeholder. The ledger stores the export checksum and ETag. The worker returns the row count in its ready response. Verify the count against the published file.
 
 ~~~text
 abfss://published@LAKE.dfs.core.windows.net/batch-001/approved.jsonl
@@ -94,11 +94,11 @@ In Catalog Explorer create a storage credential for the access connector managed
 
 ### Set the destination
 
-Have an admin prepare a new portfolio.docs schema in a Unity Catalog catalog with managed storage. Stop if the target already contains unrelated objects. Give the job USE CATALOG, USE SCHEMA and CREATE TABLE. It will own the three new tables.
+Use an empty `docs` schema in a dedicated `portfolio` catalog with managed storage. The job needs USE CATALOG, USE SCHEMA and CREATE TABLE. It will own the three tables.
 
 ### Configure Bronze
 
-Import medallion.py as a Databricks source notebook. Edit ROOT only in the private workspace copy. Use the storage URI up to but excluding batch-001/. The job needs batch_id and manifest_sha256 from the ready ledger entry. Bronze holds parsed metadata for three eligible revisions.
+Import [medallion.py](../demo/medallion.py) and set ROOT in the private copy to the published storage URI before `/batch-001/`. Publish passes the fixed batch name and the checksum from the worker response.
 
 ### Silver checks identity
 
@@ -128,7 +128,7 @@ Start [Publish](../adf/Publish.json) separately. The Until loop waits between wo
 
 ### Check the run
 
-Use one concurrent run. Require ready status. Supply batch_id = batch-001 and manifest_sha256 from the protected ledger. Do not accept a caller-supplied digest. Verify terminal success and all table counts before refresh.
+Allow one active run. Confirm the worker returned `ready` and compare its checksum with `intake.progress.export_digest` using the worker identity. The pipeline reads the worker response directly. Verify terminal success and reconcile [the external-storage tables](../checks.sql) before refreshing Power BI.
 
 ### Test a replay
 
@@ -152,7 +152,7 @@ In a separate test run, withhold B. Expect the workflow to stop before OCR or ex
 
 ### Repeated or delayed events
 
-Redeliver a clean result for the same version. The ledger should show one decision. Send a stale version in a mock test. It must never release a newer file. Quarantine a conflict for review and preserve the original evidence.
+In a mock exercise, repeat the same clean event and verify that the decision stays unchanged. A stale ETag must fail. A blocked verdict stays blocked. If a block arrives after publication, stop processing and withdraw affected reports manually.
 
 ### Timeout during processing
 
@@ -174,17 +174,15 @@ The kit reads one tiny export on the driver. At larger scale, use distributed re
 
 ## Prove the outcome and stop spending
 
-### Collect evidence
+### Reconcile usage and cost
 
-Maximize the relevant window. Capture the four fictional inputs, one scan verdict, the held record, the workflow run, the three table counts, the replay and the Gold report. Add a caption explaining what each image proves and its limits. Record teardown separately.
+| Cost area | What to check |
+| --- | --- |
+| Processing | Data Factory activities, job compute time including startup, SQL compute and any running warehouse |
+| File handling | Storage capacity, transactions, malware scanning volume and OCR pages |
+| Ongoing services | Retained backups, private endpoints, logging and any provisioned services left running |
 
-### Prepare the repository
-
-Lead with the business question and architecture. Include tools and their roles, prerequisites, build steps, expected versus observed results, troubleshooting, tradeoffs and cleanup. Exclude account IDs, private paths, tokens, original records, state and screenshots showing a live session.
-
-### Document the limits
-
-Label the local simulation and cloud results separately. Include the date, region, run duration and measured charges if available. Explain how the reviewer count differs from the analyst view. List untested steps honestly.
+Record the run IDs and UTC window privately. Compare Cost Management charges for the dedicated resource group and the Databricks managed group after billing catches up. Track shared charges separately. An empty cost query leaves the amount unknown.
 
 ### Shut down safely
 

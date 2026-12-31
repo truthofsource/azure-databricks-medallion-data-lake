@@ -16,7 +16,7 @@ The factory received HTTP 403. Its identity had job permissions but lacked the w
 
 A successful Web activity confirms submission. In a follow-up sandbox, Data Factory finished in 23 seconds while the task was still pending five minutes after submission. Check the Databricks run before releasing the report.
 
-The notebook verified the input checksum. Bronze retained three revisions. Silver grouped A and C into one policy and kept B as one training document. Gold returned two categories. Checking the same writes again within the task added no Delta commits.
+The notebook verified the input checksum. Bronze retained three revisions. Silver grouped the two policy copies and kept the scanned training guide. Gold returned two categories. Checking the same writes again within the task added no Delta commits.
 
 ## 4. Rehearse interruption locally
 
