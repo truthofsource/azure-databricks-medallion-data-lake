@@ -1,0 +1,24 @@
+{
+  "rows": [
+    {
+      "alias": "A",
+      "decision": "approve",
+      "scan": "clean"
+    },
+    {
+      "alias": "B",
+      "decision": "approve",
+      "scan": "waiting"
+    },
+    {
+      "alias": "C",
+      "decision": "approve",
+      "scan": "clean"
+    },
+    {
+      "alias": "D",
+      "decision": "hold",
+      "scan": "clean"
+    }
+  ]
+}

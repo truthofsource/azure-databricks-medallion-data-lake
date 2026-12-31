@@ -1,0 +1,174 @@
+{
+  "name": "Publish",
+  "properties": {
+    "concurrency": 1,
+    "variables": {
+      "digest": {
+        "type": "String",
+        "defaultValue": ""
+      },
+      "state": {
+        "type": "String",
+        "defaultValue": "waiting"
+      }
+    },
+    "activities": [
+      {
+        "name": "WaitForExport",
+        "type": "Until",
+        "typeProperties": {
+          "timeout": "0.00:08:00",
+          "expression": {
+            "value": "@not(equals(variables('state'),'waiting'))",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "Pause",
+              "type": "Wait",
+              "typeProperties": {
+                "waitTimeInSeconds": 12
+              }
+            },
+            {
+              "name": "Publish",
+              "type": "AzureFunctionActivity",
+              "linkedServiceName": {
+                "referenceName": "LabWorker",
+                "type": "LinkedServiceReference"
+              },
+              "policy": {
+                "timeout": "0.00:03:00",
+                "retry": 0,
+                "secureInput": true,
+                "secureOutput": true
+              },
+              "typeProperties": {
+                "functionName": "batch",
+                "method": "POST",
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": "{\"batch_id\":\"batch-001\",\"mode\":\"publish\"}"
+              },
+              "dependsOn": [
+                {
+                  "activity": "Pause",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "RememberState",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "Publish",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "state",
+                "value": {
+                  "value": "@activity('Publish').output.state",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "RememberDigest",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "RememberState",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "digest",
+                "value": {
+                  "value": "@activity('Publish').output.manifest_sha256",
+                  "type": "Expression"
+                }
+              }
+            },
+            {
+              "name": "StopOnFailure",
+              "type": "SetVariable",
+              "dependsOn": [
+                {
+                  "activity": "Publish",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "state",
+                "value": "failed"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "ReadyOnly",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "WaitForExport",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "type": "Expression",
+            "value": "@and(equals(variables('state'),'ready'),equals(length(variables('digest')),64))"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "BuildLayers",
+              "type": "DatabricksNotebook",
+              "linkedServiceName": {
+                "referenceName": "LabDatabricks",
+                "type": "LinkedServiceReference"
+              },
+              "policy": {
+                "retry": 0,
+                "timeout": "0.00:30:00"
+              },
+              "typeProperties": {
+                "notebookPath": "/Shared/document-lab/medallion",
+                "baseParameters": {
+                  "batch_id": "batch-001",
+                  "manifest_sha256": {
+                    "type": "Expression",
+                    "value": "@variables('digest')"
+                  }
+                }
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "Stop",
+              "type": "Fail",
+              "typeProperties": {
+                "message": "Export unavailable. Inspect the protected ledger.",
+                "errorCode": "NotReady"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

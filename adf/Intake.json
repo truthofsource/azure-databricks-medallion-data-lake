@@ -1,0 +1,30 @@
+{
+  "name": "Intake",
+  "properties": {
+    "concurrency": 1,
+    "activities": [
+      {
+        "name": "Upload",
+        "type": "AzureFunctionActivity",
+        "linkedServiceName": {
+          "referenceName": "LabWorker",
+          "type": "LinkedServiceReference"
+        },
+        "policy": {
+          "timeout": "0.00:03:00",
+          "retry": 0,
+          "secureInput": true,
+          "secureOutput": true
+        },
+        "typeProperties": {
+          "functionName": "batch",
+          "method": "POST",
+          "headers": {
+            "Content-Type": "application/json"
+          },
+          "body": "{\"batch_id\":\"batch-001\",\"mode\":\"intake\"}"
+        }
+      }
+    ]
+  }
+}

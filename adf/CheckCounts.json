@@ -1,0 +1,89 @@
+{
+  "name": "CheckCounts",
+  "properties": {
+    "parameters": {
+      "rows": {
+        "type": "Array"
+      }
+    },
+    "variables": {
+      "checked": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "Held",
+        "type": "Filter",
+        "typeProperties": {
+          "items": {
+            "type": "Expression",
+            "value": "@pipeline().parameters.rows"
+          },
+          "condition": {
+            "type": "Expression",
+            "value": "@equals(item().decision,'hold')"
+          }
+        }
+      },
+      {
+        "name": "Ready",
+        "type": "Filter",
+        "typeProperties": {
+          "items": {
+            "type": "Expression",
+            "value": "@pipeline().parameters.rows"
+          },
+          "condition": {
+            "type": "Expression",
+            "value": "@and(equals(item().decision,'approve'),equals(item().scan,'clean'))"
+          }
+        }
+      },
+      {
+        "name": "RequireExpectedCounts",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "Held",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          },
+          {
+            "activity": "Ready",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "type": "Expression",
+            "value": "@and(equals(length(pipeline().parameters.rows),4),and(equals(activity('Held').output.FilteredItemsCount,1),equals(activity('Ready').output.FilteredItemsCount,3)))"
+          },
+          "ifFalseActivities": [
+            {
+              "name": "Stop",
+              "type": "Fail",
+              "typeProperties": {
+                "message": "Unexpected review counts",
+                "errorCode": "BatchMismatch"
+              }
+            }
+          ],
+          "ifTrueActivities": [
+            {
+              "name": "ExpectedCounts",
+              "type": "SetVariable",
+              "typeProperties": {
+                "variableName": "checked",
+                "value": "true"
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+# Replace the fictional identifiers before any real plan.
+subscription_id = "22222222-2222-2222-2222-222222222222"
+prefix          = "trialdoc73"
+location        = "southcentralus"
+sql_admin = {
+  name      = "sandbox-group"
+  object_id = "33333333-3333-3333-3333-333333333333"
+}
+scan_path           = false
+runtime             = false
+workspace           = false
+start_apps          = false
+publish_definitions = false
+dropbox_app_key     = "" # Public client ID only
+
+# Optional, only after the workspace is ready. Replace all example values.
+# operator_access = {
+#   account_id = "44444444-4444-4444-4444-444444444444"
+#   user_name  = "reader@example.com"
+#   ipv4       = "192.0.2.6"
+#   mode       = "attach" # Then restore, then remove in separate reviewed plans.
+# }
+
+# Optional existing cluster for PrivateAzureIR and the factory managed identity.
+# Leave unset when deploying the operator check or managing LabDatabricks manually.
+notebook_cluster_id = null

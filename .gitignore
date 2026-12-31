@@ -1,0 +1,26 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.tfstate*
+.terraform/
+*.tfvars
+*.pem
+*.key
+.databrickscfg
+*.dbc
+private/
+*.tfvars.json
+*.tfplan
+*.plan
+crash*.log
+local.settings.json
+.terraform.tfstate.lock.info
+*.tfbackend
+
+# Keep walkthrough captures local.
+/docs/images/
+*.png
+*.jpg
+*.jpeg
+*.webp

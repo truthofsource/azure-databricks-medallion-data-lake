@@ -1,0 +1,168 @@
+<mxfile>
+  <diagram name="Document lake">
+    <mxGraphModel pageWidth="960" pageHeight="780" background="#FFFFFF" grid="1" gridSize="8">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="filesHeader" parent="1" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=25;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="1. Document intake">
+          <mxGeometry x="24" y="23" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="files" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#F1F7FC;strokeColor=#AAC7DD;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="24" y="82" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="files0" parent="files" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="Dropbox to Blob Storage">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="files1" parent="files" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Azure Functions copies four PDFs">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="files2" parent="files" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="into private Azure storage.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="scan" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#F1F7FC;strokeColor=#AAC7DD;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="24" y="222" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="scan0" parent="scan" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="Malware scan">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="scan1" parent="scan" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Defender for Storage checks each file.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="scan2" parent="scan" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Only clean files go to staff review.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="files-to-scan" parent="1" edge="1" source="files" target="scan" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="review" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#F1F7FC;strokeColor=#AAC7DD;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="24" y="362" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="review0" parent="review" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="Staff review">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="review1" parent="review" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Approve both policy copies and the guide.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="review2" parent="review" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Hold the unclassified draft.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="scan-to-review" parent="1" edge="1" source="scan" target="review" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="extract" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#F1F7FC;strokeColor=#AAC7DD;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="24" y="502" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="extract0" parent="extract" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="Text extraction">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="extract1" parent="extract" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Read text directly from both policy copies.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="extract2" parent="extract" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Use OCR for the scanned training guide.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="review-to-extract" parent="1" edge="1" source="review" target="extract" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="export" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#E0F3F4;strokeColor=#7EB5BF;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="24" y="642" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="export0" parent="export" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#115666;spacing=0;resizable=1;" value="Approved metadata">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="export1" parent="export" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Write three records to approved.jsonl.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="export2" parent="export" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Keep the original PDFs separate.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="extract-to-export" parent="1" edge="1" source="extract" target="export" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="jobHeader" parent="1" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=25;fontStyle=1;fontColor=#102D46;spacing=0;resizable=1;" value="2. Databricks and reporting">
+          <mxGeometry x="536" y="23" width="400" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="job" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#E0F3F4;strokeColor=#7EB5BF;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="536" y="82" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="job0" parent="job" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#115666;spacing=0;resizable=1;" value="Azure Data Factory">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="job1" parent="job" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Start a Databricks job to read">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="job2" parent="job" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="approved.jsonl from a managed volume.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#FFF3E9;strokeColor=#DFA77B;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="536" y="222" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze0" parent="bronze" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#904619;spacing=0;resizable=1;" value="Bronze  /  3 revisions">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze1" parent="bronze" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Keep one record for each approved">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze2" parent="bronze" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="file revision, including both policy copies.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="job-to-bronze" parent="1" edge="1" source="job" target="bronze" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="silver" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#F0F3F7;strokeColor=#ACBAC9;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="536" y="362" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="silver0" parent="silver" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#425771;spacing=0;resizable=1;" value="Silver  /  2 documents">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="silver1" parent="silver" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Count the two policy copies once.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="silver2" parent="silver" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Their category and file hash match.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="bronze-to-silver" parent="1" edge="1" source="bronze" target="silver" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="gold" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#FFF8DC;strokeColor=#DCC269;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="536" y="502" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="gold0" parent="gold" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#795606;spacing=0;resizable=1;" value="Gold  /  2 reporting rows">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="gold1" parent="gold" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Count distinct documents by category.">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gold2" parent="gold" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="One policy and one training guide remain.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="silver-to-gold" parent="1" edge="1" source="silver" target="gold" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="report" parent="1" vertex="1" style="rounded=1;absoluteArcSize=1;arcSize=24;fillColor=#E8F6EF;strokeColor=#85BEA4;strokeWidth=1.5;container=1;collapsible=0;" value="">
+          <mxGeometry x="536" y="642" width="400" height="104" as="geometry" />
+        </mxCell>
+        <mxCell id="report0" parent="report" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=22;fontStyle=1;fontColor=#155C47;spacing=0;resizable=1;" value="Power BI">
+          <mxGeometry x="10" y="9" width="380" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="report1" parent="report" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="Build reports from the Gold totals">
+          <mxGeometry x="10" y="43" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="report2" parent="report" vertex="1" style="text;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=18;fontStyle=0;fontColor=#354F65;spacing=0;resizable=1;" value="without opening the original PDFs.">
+          <mxGeometry x="10" y="67" width="380" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="gold-to-report" parent="1" edge="1" source="gold" target="report" style="edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;entryX=0.5;entryY=0;strokeColor=#47657B;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="handoff" parent="1" edge="1" source="export" target="job" style="edgeStyle=orthogonalEdgeStyle;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;strokeColor=#237781;strokeWidth=2;endArrow=block;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="480" y="694" />
+              <mxPoint x="480" y="134" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
